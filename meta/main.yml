@@ -18,6 +18,9 @@ galaxy_info:
       versions:
         - noble
         - resolute
+    - name: opensuse
+      versions:
+        - all
 
   galaxy_tags:
     - mediawiki
