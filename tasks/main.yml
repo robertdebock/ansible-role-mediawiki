@@ -46,3 +46,18 @@
     mode: "0755"
   when:
     - mediawiki_destination != mediawiki_docroot
+
+# The docroot on openSUSE has `Options None`: symbolic links are not followed.
+- name: Allow apache to follow the mediawiki link
+  ansible.builtin.copy:
+    content: |
+      <Directory "{{ mediawiki_docroot }}">
+        Options +FollowSymLinks
+      </Directory>
+    dest: /etc/apache2/conf.d/mediawiki.conf
+    mode: "0644"
+  notify:
+    - Restart httpd
+  when:
+    - ansible_facts['os_family'] == "Suse"
+    - mediawiki_destination != mediawiki_docroot
